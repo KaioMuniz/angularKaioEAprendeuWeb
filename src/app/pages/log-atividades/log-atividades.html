@@ -1,0 +1,18 @@
+<!-- log-atividades.component.html -->
+<div class="container py-4">
+  <h1 class="text-center mb-4">Log de Atividades 📝</h1>
+
+  <div class="card shadow">
+    <div class="card-header bg-warning text-dark">⚡ Log de Atividades em Tempo Real</div>
+    <div #logContainer class="card-body" style="max-height: 400px; overflow-y: auto;">
+      <div *ngFor="let alerta of alertas" class="alert mb-2 d-flex align-items-center"
+           [ngClass]="{'alert-warning': alerta.status==='errado', 'alert-success': alerta.status==='feito'}">
+        <img [src]="getImagemCachorro(alerta.cachorro)" alt="{{alerta.cachorro}}" width="40" height="40" class="rounded-circle me-2">
+        <div>
+          <strong>{{ alerta.cachorro }}</strong>: {{ alerta.atividade }} - <small>{{ alerta.horario }}</small>
+        </div>
+      </div>
+      <div *ngIf="alertas.length === 0" class="text-center text-muted">Nenhum registro disponível</div>
+    </div>
+  </div>
+</div>

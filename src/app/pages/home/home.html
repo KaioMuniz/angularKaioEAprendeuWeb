@@ -1,0 +1,85 @@
+<div class="container py-4">
+  <h1 class="text-center mb-4">Kaio e aprendeu 🐾</h1>
+
+  <div class="row mb-4">
+    <!-- Câmera -->
+    <div class="col-lg-6 mb-3">
+      <div class="card shadow">
+        <div class="card-header bg-primary text-white">Feed da Câmera</div>
+        <div class="card-body text-center">
+          <video #camera class="w-100 rounded border border-primary" autoplay playsinline></video>
+          <p class="text-muted mt-2">Visualize o feed da sua webcam aqui.</p>
+          <div class="d-flex flex-wrap justify-content-center gap-2 mt-3">
+            <button class="btn btn-success" (click)="iniciarCamera()">Ativar Webcam</button>
+            <button class="btn btn-danger" (click)="pararCamera()">Desligar Webcam</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Alertas e cadastro -->
+    <div class="col-lg-6 mb-3">
+
+      <!-- Cadastro de Cachorro -->
+      <div class="card shadow mb-3">
+        <div class="card-header bg-info text-white">🐶 Cadastrar Novo Cachorro</div>
+        <div class="card-body">
+          <form (submit)="cadastrarCachorro($event)">
+            <div class="mb-3">
+              <label for="nomeCachorro" class="form-label">Nome do Cachorro</label>
+              <input type="text" id="nomeCachorro" class="form-control" [(ngModel)]="novoCachorro.nome" name="nomeCachorro" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="imgCachorro" class="form-label">Imagem do Cachorro</label>
+              <input type="file" id="imgCachorro" class="form-control" (change)="selecionarImagem($event)" accept="image/*">
+            </div>
+
+            <button type="submit" class="btn btn-primary">Cadastrar</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Lista de Cachorros -->
+      <div class="card shadow mb-3">
+        <div class="card-header bg-secondary text-white">🐾 Cachorros Cadastrados</div>
+        <div class="card-body d-flex flex-wrap gap-3">
+          <div *ngFor="let c of cachorros" class="text-center">
+            <img [src]="c.imagem || 'assets/cachorro.png'" alt="{{c.nome}}" width="80" height="80" class="rounded-circle mb-1">
+            <div><strong>{{ c.nome }}</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Log de Atividades -->
+      <div class="card shadow mb-3">
+        <div class="card-header bg-warning text-dark">⚡ Log de Atividades em Tempo Real</div>
+        <div #logContainer class="card-body" style="max-height: 300px; overflow-y: auto;">
+          <div *ngFor="let alerta of alertas" class="alert mb-2 d-flex align-items-center"
+               [ngClass]="{'alert-warning': alerta.status==='errado', 'alert-success': alerta.status==='feito'}">
+            <img [src]="getImagemCachorro(alerta.cachorro)" alt="{{alerta.cachorro}}" width="40" height="40" class="rounded-circle me-2">
+            <div>
+              <strong>{{ alerta.cachorro }}</strong>: {{ alerta.atividade }} - <small>{{ alerta.horario }}</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Relatório e Dicas do GPT -->
+      <div class="card shadow mb-3">
+        <div class="card-header bg-success text-white">📋 Relatório e Análise do GPT</div>
+        <div class="card-body">
+          <ul class="list-group list-group-flush mb-3">
+            <li class="list-group-item">
+              <strong>Log de atividades importadas</strong>
+              <span *ngIf="alertas.length === 0">Nenhum registro disponível</span>
+            </li>
+          </ul>
+          <h6>💡 Análise GPT/Veterinário:</h6>
+          <p class="border p-2 rounded bg-light">{{ analiseKaio }}</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

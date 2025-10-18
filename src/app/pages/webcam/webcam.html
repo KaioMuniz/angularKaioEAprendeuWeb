@@ -1,0 +1,25 @@
+<div class="container py-4">
+  <h1 class="text-center mb-4">Webcam 🎥</h1>
+
+  <div class="card shadow mb-3">
+    <div class="card-header bg-primary text-white">Feed da Câmera</div>
+    <div class="card-body text-center">
+      <video #camera class="w-100 rounded border border-primary" autoplay playsinline></video>
+      <p class="text-muted mt-2">Visualize o feed da sua webcam aqui.</p>
+      <div class="d-flex flex-wrap justify-content-center gap-2 mt-3">
+        <button class="btn btn-success" (click)="iniciarCamera()">Ativar Webcam</button>
+        <button class="btn btn-danger" (click)="pararCamera()">Desligar Webcam</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card shadow">
+    <div class="card-header bg-warning text-dark">⚡ Log de Atividades em Tempo Real</div>
+    <div #logContainer class="card-body" style="max-height: 300px; overflow-y: auto;">
+      <div *ngFor="let alerta of alertas" class="alert mb-2"
+           [ngClass]="{'alert-warning': alerta.status==='errado', 'alert-success': alerta.status==='feito'}">
+        <strong>{{ alerta.cachorro }}</strong>: {{ alerta.atividade }} - <small>{{ alerta.horario }}</small>
+      </div>
+    </div>
+  </div>
+</div>

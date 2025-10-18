@@ -1,0 +1,25 @@
+<!-- relatorio.component.html -->
+<div class="container py-4">
+  <h1 class="text-center mb-4">Relatório 📋</h1>
+
+  <div class="card shadow mb-3">
+    <div class="card-header bg-success text-white">📋 Log de Atividades</div>
+    <div class="card-body" style="max-height: 400px; overflow-y: auto;">
+      <div *ngFor="let registro of relatorio" class="alert mb-2 d-flex align-items-center"
+           [ngClass]="{'alert-warning': registro.status==='errado', 'alert-success': registro.status==='feito'}">
+        <img [src]="getImagemCachorro(registro.cachorro)" alt="{{registro.cachorro}}" width="40" height="40" class="rounded-circle me-2">
+        <div>
+          <strong>{{ registro.cachorro }}</strong>: {{ registro.atividade }} - <small>{{ registro.horario }}</small>
+        </div>
+      </div>
+      <div *ngIf="relatorio.length === 0" class="text-center text-muted">Nenhum registro disponível</div>
+    </div>
+  </div>
+
+  <div class="card shadow">
+    <div class="card-header bg-info text-white">💡 Análise do GPT / Veterinário</div>
+    <div class="card-body">
+      <p class="border p-2 rounded bg-light">{{ analiseKaio }}</p>
+    </div>
+  </div>
+</div>
